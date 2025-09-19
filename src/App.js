@@ -1,23 +1,22 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import EntryPage from './EntryPage';
+import BitcoinDashboard from './BitcoinDashboard';
 
 function App() {
+  const [view, setView] = useState('entry'); // 'entry' or 'dashboard'
+
+  const handleEnter = () => {
+    setView('dashboard');
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {view === 'entry' ? (
+        <EntryPage onEnter={handleEnter} />
+      ) : (
+        <BitcoinDashboard />
+      )}
     </div>
   );
 }

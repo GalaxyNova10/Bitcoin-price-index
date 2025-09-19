@@ -1,0 +1,58 @@
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+.card {
+  width: 100%;
+  max-width: 800px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.card-header {
+  padding: 25px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+.card-header h1 { margin: 0; font-size: 1.5rem; color: var(--text-color); }
+.currency-selector button {
+  font-family: var(--font-family);
+  font-weight: 700;
+  border: 1px solid #ddd;
+  background: transparent;
+  padding: 8px 15px;
+  margin-left: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.currency-selector button.active,
+.currency-selector button:hover { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+.card-body { padding: 30px; text-align: center; }
+.price-display {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  animation: fadeIn 0.5s ease;
+}
+.currency-symbol { opacity: 0.6; }
+.change-arrow { font-size: 2.5rem; }
+.price-up .change-arrow { color: var(--green-up); }
+.price-down .change-arrow { color: var(--red-down); }
+.price-display.price-up, .price-display.price-down { animation: priceUpdate 0.8s ease; }
+@keyframes priceUpdate { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.last-updated { color: #757575; font-size: 0.9rem; margin-top: 0; }
+.chart-container { margin-top: 40px; }
+.status-container { display: flex; justify-content: center; align-items: center; height: 100vh; font-size: 1.5rem; color: var(--text-color); font-weight: 700; }
+@media (max-width: 600px) { .card-header { flex-direction: column; gap: 15px; } .price-display { font-size: 2.5rem; } }
